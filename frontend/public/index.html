@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Energy Monitoring</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* 1. Animated Energy Background */
+      @keyframes move {
+        0% { transform: translate(0, 0); }
+        50% { transform: translate(20px, 50px); }
+        100% { transform: translate(0, 0); }
+      }
+      
+      .energy-node {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0) 70%);
+        filter: blur(50px);
+        border-radius: 50%;
+        z-index: -1;
+        animation: move 10s infinite alternate ease-in-out;
+      }
+
+      /* 2. Fix: Hide Browser Default Password Icons (Edge/Chrome) */
+      /* This removes the black eye icon that overwrites yours */
+      input::-ms-reveal,
+      input::-ms-clear {
+        display: none;
+      }
+
+      input::-webkit-contacts-auto-fill-button,
+      input::-webkit-credentials-auto-fill-button {
+        visibility: hidden;
+        display: none !important;
+        pointer-events: none;
+      }
+
+      /* Clean scrollbar for a pro app look */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3b82f6;
+      }
+    </style>
+  </head>
+  
+  <body class="bg-[#0f172a]">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    
+    <!-- The React App mounts here -->
+    <div id="root"></div>
+  </body>
+</html>
